@@ -4,11 +4,11 @@
 # semilla: el AUC plug-in difiere hasta ~0.10 (las bandas k-NN si coinciden, <0.005).
 # Rehacerlas en el Mac (2 min por combinacion); ver output/cinco_fix_mac/.
 #
-# Rehace las bandas k-NN de NHANES con la columna `cinco` corregida (data/cinco_fix/).
+# Rehace las bandas k-NN de NHANES con la columna `cinco` corregida.
 #
-# Por que: en data/df_{f,m}{,_full}.csv hay 52 sujetos (30 mujeres, 22 hombres) con
-# mortstat=0, cinco=1, ocho=0 -- muertos a 5 anos y vivos a 8, imposible. En
-# data/cinco_fix/ esos 52 tienen cinco=0 y nada mas cambia (ver la nota de esa carpeta).
+# Por que: data/df_{f,m}{,_full}.csv tenian 52 sujetos (30 mujeres, 22 hombres) con
+# mortstat=0, cinco=1, ocho=0 -- muertos a 5 anos y vivos a 8, imposible. Corregido en
+# data/ (cinco=0 en esos 52; nada mas cambia): ver el commit que lo hizo.
 #
 # Envia tres trabajos (py_knn_bands_real.sh, GPU, <20 min cada uno), que reproducen las
 # tres ejecuciones de las que salen las figuras del articulo:
@@ -35,11 +35,11 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-DATA=${DATA:-data/cinco_fix}
+DATA=${DATA:-data}
 OUT_ROOT=${OUT_ROOT:-output/cinco_fix}
 
 for f in df_f.csv df_m.csv df_f_full.csv df_m_full.csv; do
-  [ -f "$DATA/$f" ] || { echo "Falta $DATA/$f -- copia la carpeta data/cinco_fix al cluster"; exit 1; }
+  [ -f "$DATA/$f" ] || { echo "Falta $DATA/$f -- copia los CSV corregidos de data/ al cluster"; exit 1; }
 done
 mkdir -p "$OUT_ROOT"
 

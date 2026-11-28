@@ -19,7 +19,7 @@ One file per sex x horizon x variable pair, named as the published ones
 manuscript's plots_kde_juntos/ folder unchanged.
 
 Usage (from the repository root):
-    python src/real_data/plot_kde_mortality.py -i data/cinco_fix -o output/kde_mortality
+    python src/real_data/plot_kde_mortality.py -i data -o output/kde_mortality
 """
 import argparse
 import os

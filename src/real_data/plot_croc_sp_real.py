@@ -18,7 +18,7 @@ the published panels show point estimates only (despite their "with 95% CI" titl
 here so the regenerated panels look like the others).
 
 Usage (from the repository root):
-    python src/real_data/plot_croc_sp_real.py -i data/cinco_fix -o output/croc_sp_real -g cinco
+    python src/real_data/plot_croc_sp_real.py -i data -o output/croc_sp_real -g cinco
 """
 import argparse
 import os
